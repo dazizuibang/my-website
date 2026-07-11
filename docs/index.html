@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>爆款短剧中枢</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>爆款短剧中枢</strong>
+          <small>漫剧公司内部创作台</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" data-view="studio">创作台</button>
+        <button class="nav-item" data-view="evaluate">S级评估</button>
+        <button class="nav-item" data-view="library">项目库</button>
+      </nav>
+
+      <div class="sidebar-image">
+        <img src="assets/writers-room.png" alt="短剧创作室视觉图" />
+      </div>
+
+      <dl class="side-stats">
+        <div>
+          <dt>项目</dt>
+          <dd id="statProjects">0</dd>
+        </div>
+        <div>
+          <dt>S级率</dt>
+          <dd id="statSRate">0%</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Script Intelligence Workspace</p>
+          <h1 id="viewTitle">创作台</h1>
+        </div>
+        <div class="status">
+          <span id="apiStatus" class="dot"></span>
+          <span id="apiText">检查中</span>
+        </div>
+      </header>
+
+      <section id="studio" class="view active">
+        <div class="workspace-grid">
+          <form id="generateForm" class="tool-panel">
+            <div class="panel-head">
+              <h2>爆款剧本生成</h2>
+              <button type="submit" class="primary">生成剧本</button>
+            </div>
+
+            <label>
+              项目名
+              <input name="title" value="离婚后，顾总跪求复合" />
+            </label>
+
+            <label>
+              一句话钩子
+              <textarea name="premise" rows="4">被豪门当众退婚的女主，其实是掌握集团生死线的幕后并购人。</textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                类型
+                <select name="genre">
+                  <option>都市逆袭</option>
+                  <option>豪门复仇</option>
+                  <option>重生爽文</option>
+                  <option>古风权谋</option>
+                  <option>悬疑情感</option>
+                  <option>甜宠拉扯</option>
+                </select>
+              </label>
+              <label>
+                目标用户
+                <input name="audience" value="24-40岁女性，偏好强爽点和情感拉扯" />
+              </label>
+            </div>
+
+            <div class="form-row compact">
+              <label>
+                集数
+                <input name="episodes" type="number" min="12" max="120" value="36" />
+              </label>
+              <label>
+                单集分钟
+                <input name="minutes" type="number" min="1" max="5" value="2" />
+              </label>
+              <label>
+                平台
+                <select name="platform">
+                  <option>抖音/快手/小红书</option>
+                  <option>微信小程序</option>
+                  <option>海外Reels/TikTok</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              情绪基调
+              <input name="tone" value="强钩子、高反转、女主不憋屈、男主克制追妻" />
+            </label>
+
+            <label>
+              必备元素
+              <input name="mustHave" value="当众羞辱、身份误判、证据反杀、关系互保、集尾悬念" />
+            </label>
+
+            <label>
+              制作约束
+              <input name="budget" value="中低成本，办公室/宴会厅/车内/公寓为主" />
+            </label>
+          </form>
+
+          <section class="result-panel">
+            <div class="panel-head">
+              <h2>生成结果</h2>
+              <div class="button-row">
+                <button id="saveProject" class="ghost" type="button">保存</button>
+                <button id="exportScript" class="ghost" type="button">导出</button>
+              </div>
+            </div>
+            <div id="generationMeta" class="meta-line">等待生成</div>
+            <pre id="scriptOutput" class="script-output">填写左侧参数后生成剧本。GitHub Pages 版本使用浏览器本地规则引擎，项目保存在当前浏览器。</pre>
+          </section>
+        </div>
+      </section>
+
+      <section id="evaluate" class="view">
+        <div class="workspace-grid">
+          <form id="evaluateForm" class="tool-panel">
+            <div class="panel-head">
+              <h2>S级剧本评估</h2>
+              <button type="submit" class="primary">开始评分</button>
+            </div>
+
+            <label>
+              目标市场
+              <input name="target" value="女性向短剧，信息流投放，首日ROI压力较高" />
+            </label>
+
+            <label>
+              剧本文本
+              <textarea id="evaluateScript" name="script" rows="18" placeholder="粘贴剧本、分集大纲或生成结果"></textarea>
+            </label>
+
+            <button id="useCurrentScript" class="ghost full" type="button">使用当前生成稿</button>
+          </form>
+
+          <section class="score-panel">
+            <div class="score-card">
+              <span id="scoreGrade">-</span>
+              <strong id="scoreValue">待评分</strong>
+              <small id="scoreProvider">未运行</small>
+            </div>
+
+            <div id="scoreBars" class="score-bars"></div>
+
+            <div class="advice">
+              <h2>评审意见</h2>
+              <ul id="diagnosisList"></ul>
+            </div>
+
+            <div class="advice">
+              <h2>改稿动作</h2>
+              <ul id="rewriteList"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="library" class="view">
+        <div class="library-head">
+          <div>
+            <h2>项目库</h2>
+            <p>保存生成稿、评估结果和导出素材。</p>
+          </div>
+          <button id="clearProjects" class="danger" type="button">清空项目库</button>
+        </div>
+        <div id="projectList" class="project-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
